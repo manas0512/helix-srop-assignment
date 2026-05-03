@@ -8,8 +8,8 @@ from app.db.models import Base
 from app.settings import settings
 
 config = context.config
-if config.config_file_name is not None:
-    fileConfig(config.config_file_name)
+# if config.config_file_name is not None:
+#     fileConfig(config.config_file_name)
 
 target_metadata = Base.metadata
 

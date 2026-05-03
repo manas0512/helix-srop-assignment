@@ -6,8 +6,11 @@ import uuid
 from fastapi import APIRouter, Depends
 from pydantic import BaseModel
 from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy import select
 
 from app.db.session import get_db
+from app.db.models import User, Session
+from app.srop.state import SessionState
 
 router = APIRouter(tags=["sessions"])
 
@@ -32,5 +35,24 @@ async def create_session(
     Initialize SessionState and persist to DB.
     """
     session_id = str(uuid.uuid4())
-    # TODO: upsert user, create session row with initial state, commit
-    raise NotImplementedError
+    
+    # Upsert user
+    user_query = select(User).where(User.user_id == body.user_id)
+    user_result = await db.execute(user_query)
+    user = user_result.scalar_one_or_none()
+    if not user:
+        user = User(user_id=body.user_id, plan_tier=body.plan_tier)
+        db.add(user)
+    
+    # Create session with initial state
+    state = SessionState(user_id=body.user_id, plan_tier=body.plan_tier)
+    db_session = Session(
+        session_id=session_id,
+        user_id=body.user_id,
+        state=state.to_db_dict()
+    )
+    db.add(db_session)
+    
+    await db.commit()
+    
+    return CreateSessionResponse(session_id=session_id, user_id=body.user_id)

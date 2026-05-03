@@ -1,7 +1,7 @@
 """
 POST /v1/chat/{session_id} — send a user message, get assistant reply.
 """
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -34,5 +34,8 @@ async def chat(
     - Session not found → 404
     - LLM timeout → 504
     """
-    result = await pipeline.run(session_id, body.content, db)
+    try:
+        result = await pipeline.run(session_id, body.content, db)
+    except ValueError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
     return ChatResponse(reply=result.content, routed_to=result.routed_to, trace_id=result.trace_id)

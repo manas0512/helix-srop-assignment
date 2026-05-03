@@ -13,6 +13,7 @@ dependencies = [
     "alembic>=1.13.0",
     "google-adk>=0.5.0",          # Google Agent Development Kit
     "google-generativeai>=0.8.0", # or swap for openai / anthropic
+    "openai>=1.50.0",
     "chromadb>=0.5.0",            # vector store (swap if you prefer another)
     "structlog>=24.0.0",
     "tenacity>=8.3.0",

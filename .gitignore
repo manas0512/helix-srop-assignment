@@ -1,1 +1,17 @@
 .DS_Store
+.env
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Local runtime data
+helix_srop.db
+chroma_db/
+
+# OS/editor files
+Thumbs.db
+.vscode/
+.idea/

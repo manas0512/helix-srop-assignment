@@ -38,8 +38,34 @@ async def get_recent_builds(user_id: str, limit: int = 5) -> list[BuildSummary]:
     The key evaluation point is that this is wired as an ADK tool
     and the agent correctly invokes it when the user asks about builds.
     """
-    # TODO: implement — query DB or return mock data
-    raise NotImplementedError("Implement get_recent_builds()")
+    # Mock data
+    builds = [
+        BuildSummary(
+            build_id="b_001",
+            pipeline="main-ci",
+            status="passed",
+            branch="main",
+            started_at=datetime(2024, 5, 1, 10, 0),
+            duration_seconds=120
+        ),
+        BuildSummary(
+            build_id="b_002",
+            pipeline="feature-x",
+            status="failed",
+            branch="feature-x",
+            started_at=datetime(2024, 4, 30, 15, 30),
+            duration_seconds=45
+        ),
+        BuildSummary(
+            build_id="b_003",
+            pipeline="main-ci",
+            status="passed",
+            branch="main",
+            started_at=datetime(2024, 4, 29, 9, 0),
+            duration_seconds=110
+        )
+    ]
+    return builds[:limit]
 
 
 async def get_account_status(user_id: str) -> AccountStatus:
@@ -48,5 +74,13 @@ async def get_account_status(user_id: str) -> AccountStatus:
 
     For the take-home: mock data is fine.
     """
+    return AccountStatus(
+        user_id=user_id,
+        plan_tier="pro",
+        concurrent_builds_used=2,
+        concurrent_builds_limit=5,
+        storage_used_gb=15.2,
+        storage_limit_gb=100.0
+    )
     # TODO: implement
     raise NotImplementedError("Implement get_account_status()")

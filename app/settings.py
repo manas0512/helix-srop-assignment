@@ -12,6 +12,10 @@ class Settings(BaseSettings):
     chroma_persist_dir: str = "./chroma_db"
 
     google_api_key: str = ""
+    openai_api_key: str = ""
+    openai_base_url: str = "https://openrouter.ai/api/v1"
+    openai_model: str = "openai/gpt-oss-120b:free"
+    embedding_model: str = "text-embedding-3-small"
     adk_model: str = "gemini-2.0-flash"
 
     llm_timeout_seconds: int = 30
